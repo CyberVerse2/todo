@@ -10,6 +10,8 @@ export default function todoReducer(state: Todo[], action: Action) {
       );
     case 'remove_todo':
       return state.filter((todo) => todo.id !== action.payload.id);
+    case 'clear_completed':
+      return state.filter((todo) => !todo.completed);
     default:
       return state;
   }
