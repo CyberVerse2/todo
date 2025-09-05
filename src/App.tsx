@@ -3,14 +3,18 @@ import './App.css';
 import type { Todo } from './types';
 import todoReducer from './reducer';
 
+const initialTodo: Todo[] = [];
 function App() {
-  const [count, setCount] = useState(0);
-  const initialTodo: Todo[] = [];
   const [todos, dispatch] = useReducer(todoReducer, initialTodo);
+  const [text, setText] = useState('');
 
-  const addTodo = (text: string) => {
-    dispatch({ type: 'add_todo', payload: text });
+  const addTodo = () => {
+    const trimmed = text.trim();
+    if (!trimmed) return; // ignore empty
+    dispatch({ type: 'add_todo', payload: { text: trimmed } });
+    setText('');
   };
+  
   const toggleTodo = (id: number) => {
     dispatch({ type: 'toggle_todo', payload: id });
   };
@@ -20,15 +24,17 @@ function App() {
 
   return (
     <div>
-      <button onClick={() => addTodo('Learn useReducer')}>Add To-Do</button>
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id} onClick={() => toggleTodo(todo.id)}>
-            {todo.text} {todo.completed ? '(Completed)' : ''}
-            <button onClick={() => removeTodo(todo.id)}>delete</button>
-          </li>
-        ))}
-      </ul>
+      <label htmlFor="newTodo">Add Task</label>
+      <input
+        type="text"
+        name="newTodo"
+        id="newTodo"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => e.key == 'Enter' && addTodo(text)
+        }
+        placeholder='Add a task'
+      />
     </div>
   );
 }

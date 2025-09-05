@@ -5,6 +5,6 @@ export type Todo = {
 };
 
 export type Action =
-  | { type: 'add_todo'; payload: string }
-  | { type: 'toggle_todo'; payload: number }
-  | { type: 'remove_todo'; payload: number };
+  | { type: 'add_todo'; payload: {text: string} }
+  | { type: 'toggle_todo'; payload: {id: number} }
+  | { type: 'remove_todo'; payload: {id: number} };
